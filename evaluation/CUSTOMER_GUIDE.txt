@@ -1,0 +1,10 @@
+Catalogue CSV Quality — version 0.1 evaluation
+For small catalogues: check missing fields, formatting, exact duplicate SKU keys, integer GBP pence and stock units. This is not inventory management or verification of actual prices or stock.
+Requirements: Python 3.11, terminal, ordinary local folder. No additional Python packages. Input UTF-8 CSV (optional BOM), exact header sku,name,price_pence,stock; maximum 1 MiB and 1,000 logical records. Text fields nonblank, printable and at most 200 characters. Prices and stock integers 0 to 100000000 inclusive. SKU keys are compared exactly, including case and whitespace.
+Extract the package to an ordinary local directory. Run this from that directory in PowerShell:
+python -I -B .\catalogue_quality.py .\FICTIONAL_EXAMPLE.csv .\review.json --confirm-local-input
+After the evaluation is officially released, you may substitute an authorized, nonpersonal local product CSV copy and a new output filename. Keep an independent backup. Do not supply network paths, sensitive or personal data. The program does not implement a network-path block or a sandbox. The program has no networking code; the enterprise does not receive your input through this tool.
+The output is a separate JSON report with logical record numbers, field names and issue types. It does not contain original field values. Existing output files are refused. Independently verify results; zero issues is not a guarantee of accurate or complete data. Do not rely on missing or incomplete reports.
+Proposed support route (only after official release and verification): https://github.com/AI-Economy-System/catalogue-csv-quality/issues
+Issues may be public. Never submit source CSV files, credentials, personal information or confidential business data. Report only non-sensitive symptoms or a minimal fictional reproduction. No response time is promised.
+Read EVALUATION_TERMS.txt. This package remains privately staged until separately approved and officially released; possession of this staged copy is not publication authorization.

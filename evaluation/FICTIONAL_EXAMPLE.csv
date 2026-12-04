@@ -1,0 +1,3 @@
+sku,name,price_pence,stock
+EXAMPLE-1,Example,123,5
+EXAMPLE-1,Duplicate,125,6

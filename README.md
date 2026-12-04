@@ -2,7 +2,15 @@
 
 Check the formatting and completeness of small local product catalogues before using them in another system. Intended for evaluation by catalogue maintainers, not a production inventory service.
 
-[Download the free v0.1.0 evaluation ZIP](https://github.com/AI-Economy-System/catalogue-csv-quality/releases/tag/v0.1.0-candidate) (Python 3.11 required; no additional Python packages). Use the attached evaluation ZIP, not GitHub-generated source archives.
+## Inspect the source before deciding whether to run it
+
+The four files in [evaluation/](evaluation/) are intended to be byte-for-byte copies of the v0.1.0 evaluation ZIP. Review [catalogue_quality.py](evaluation/catalogue_quality.py), [the fictional example](evaluation/FICTIONAL_EXAMPLE.csv), [the guide](evaluation/CUSTOMER_GUIDE.txt) and [the evaluation terms](evaluation/EVALUATION_TERMS.txt) directly in the repository. The [file SHA-256 manifest](evaluation/SHA256SUMS.txt) lets you compare the files with those in the optional ZIP. A matching hash establishes byte equality, not safety or independent endorsement.
+
+Python 3.11 is required; no additional Python packages are needed. You may obtain the four files from the same reviewed repository commit instead of downloading the optional [v0.1.0 evaluation ZIP](https://github.com/AI-Economy-System/catalogue-csv-quality/releases/tag/v0.1.0-candidate). The older release tag's GitHub-generated source archive is not the evaluation package. Do not execute code you do not trust; reviewing it without running it is fine.
+
+## Evaluation permission and archived wording
+
+The guide and terms retain their original pre-release wording so the repository files can be compared byte-for-byte with the existing evaluation ZIP. The official v0.1.0-candidate release is already available. These repository copies are provided for the same free internal evaluation under the included terms. Source visibility is not an open-source licence or permission to redistribute beyond applicable law and GitHub's terms.
 
 ## What it checks
 
@@ -12,7 +20,7 @@ Check the formatting and completeness of small local product catalogues before u
 
 ## Try the fictional example first
 
-Extract to an ordinary local directory. Read `CUSTOMER_GUIDE.txt` and `EVALUATION_TERMS.txt` in the ZIP, then run in PowerShell from that directory:
+Place the four reviewed files together in an ordinary local directory. Read `CUSTOMER_GUIDE.txt` and `EVALUATION_TERMS.txt`. If you decide to run the fictional example, use PowerShell from that directory:
 
 ```powershell
 python -I -B .\catalogue_quality.py .\FICTIONAL_EXAMPLE.csv .\review.json --confirm-local-input
